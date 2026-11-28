@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Alumni Search Exporter",
+  "version": "1.0.0",
+  "description": "Collects LinkedIn people-search results for one college (by keyword, or everyone) into a CSV, slowly and from your own logged-in browser.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "action": {
+    "default_title": "Alumni Search Exporter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

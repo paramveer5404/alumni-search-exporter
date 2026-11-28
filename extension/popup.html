@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alumni Search Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>Alumni Search Exporter</h1>
+  </header>
+
+  <section id="status" class="status">Loading...</section>
+
+  <section>
+    <h2>1. College</h2>
+    <label for="schoolId">LinkedIn school ID</label>
+    <div class="row">
+      <input id="schoolId" inputmode="numeric" placeholder="e.g. 15132857">
+      <button id="detect" type="button" class="secondary">Use this tab</button>
+    </div>
+    <p class="hint">On LinkedIn, search <b>People</b>, add the <b>School</b> filter for your college, then click
+      <i>Use this tab</i>.</p>
+    <label for="schoolName">Name for the file (optional)</label>
+    <input id="schoolName" placeholder="e.g. LNMIIT">
+  </section>
+
+  <section>
+    <h2>2. Who to collect</h2>
+    <label class="radio"><input type="radio" name="mode" value="keywords" checked> People matching keywords</label>
+    <textarea id="keywords" rows="4" placeholder="One keyword per line, e.g.&#10;founder&#10;entrepreneur&#10;CEO"></textarea>
+    <label class="radio"><input type="radio" name="mode" value="all"> Everyone from this college</label>
+    <p class="hint">LinkedIn shows at most 100 pages (about 1,000 people) for one search. For a bigger college,
+      use keywords (roles, cities, companies) as well; duplicates are merged.</p>
+  </section>
+
+  <details>
+    <summary>Safety settings</summary>
+    <div class="grid">
+      <label>Seconds between pages, from <input id="minDelay" type="number" min="6"></label>
+      <label>to <input id="maxDelay" type="number" min="10"></label>
+      <label>Max pages per search <input id="maxPages" type="number" min="1" max="100"></label>
+      <label>Max pages per day <input id="dailyCap" type="number" min="1" max="300"></label>
+    </div>
+    <p class="hint">The wait cannot go below 6 seconds. A 30 to 60 second break is added between keywords.</p>
+  </details>
+
+  <section class="actions">
+    <button id="start" type="button">Start</button>
+    <button id="resume" type="button" class="secondary" hidden>Resume</button>
+    <button id="stop" type="button" class="danger" hidden>Stop</button>
+  </section>
+
+  <section class="actions">
+    <button id="export" type="button" class="secondary">Export CSV</button>
+    <button id="clear" type="button" class="link">Clear saved data</button>
+  </section>
+
+  <p id="msg" class="msg" role="status"></p>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

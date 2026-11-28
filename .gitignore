@@ -1,0 +1,9 @@
+# Never commit collected data: it contains other people's personal details.
+*.csv
+*.tsv
+*.xlsx
+*.json.bak
+exports/
+node_modules/
+.DS_Store
+Thumbs.db
